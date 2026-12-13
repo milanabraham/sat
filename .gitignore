@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# builds
+dist/
+client/dist/
+server/dist/
+shared/dist/
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+
+# logs and test output
+npm-debug.log*
+*.log
+coverage/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# agent workspace memory (local only)
+.mlai/memory/

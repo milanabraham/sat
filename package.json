@@ -1,0 +1,26 @@
+{
+  "name": "sat",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SAT - a 2D browser multiplayer hide-and-seek game set in Infopark Phase 1, Kochi",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @sat/shared",
+    "dev": "npm run build:shared && concurrently -k -n api,web -c yellow,cyan \"npm:dev -w @sat/server\" \"npm:dev -w @sat/client\"",
+    "build": "npm run build:shared && npm run build -w @sat/client && npm run build -w @sat/server",
+    "start": "node server/dist/index.js",
+    "typecheck": "npm run build:shared && npm run typecheck -w @sat/client && npm run typecheck -w @sat/server",
+    "test": "npm run build:shared && npm test -w @sat/server"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "typescript": "5.9.3"
+  }
+}
