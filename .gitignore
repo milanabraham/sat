@@ -23,5 +23,6 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# agent workspace memory (local only)
+# agent workspace memory and local settings (local only)
 .mlai/memory/
+.mlai/settings.local.json
